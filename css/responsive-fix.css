@@ -1,0 +1,527 @@
+/* ============================================================
+   Cozy-Library — responsive-fix.css
+   Unified responsive & layout fixes for ALL roles
+   ============================================================ */
+
+:root {
+  --sidebar-width: 220px;
+  --topbar-height: 60px;
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-transition: transform 0.3s var(--transition-smooth);
+}
+
+/* ============================================================
+   APP LAYOUT
+   ============================================================ */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   SIDEBAR — LEFT DRAWER (all roles)
+   ============================================================ */
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1000;
+  transition: var(--sidebar-transition);
+  transform: translateX(0);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+
+/* ── Sidebar Overlay ── */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  cursor: pointer;
+  display: none;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================================
+   MAIN AREA
+   ============================================================ */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s var(--transition-smooth);
+  min-height: 100vh;
+}
+
+/* ============================================================
+   TOPBAR / HEADER (navbar)
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  gap: 12px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Hamburger Button ── */
+.sidebar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: rgba(0,0,0,0.06);
+  color: inherit;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.sidebar-toggle:hover { background: rgba(0,0,0,0.12); }
+
+.sidebar-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+.page-content {
+  flex: 1;
+  padding: 24px 28px;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   PAGE INFO
+   ============================================================ */
+.page-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.page-breadcrumb {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* ============================================================
+   STATS GRID — Responsive
+   ============================================================ */
+.stats-grid,
+.stats-grid-4,
+.srow,
+.rpt-stats {
+  display: grid !important;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stats-grid-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+/* Card hover */
+.stat-card,
+.stat-card-v2,
+.sc {
+  transition: all 0.25s ease !important;
+}
+
+.stat-card:hover,
+.stat-card-v2:hover,
+.sc:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12) !important;
+}
+
+/* ── Welcome Box ── */
+.wb {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+}
+
+.wb-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Consistent button hover */
+.wb-btn1:hover, .wb-btn2:hover,
+.qa-btn:hover,
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ── Table Responsive ── */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Wrap tables in responsive container */
+.card-body {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── ≤1200px: 2-column stats ── */
+@media (max-width: 1200px) {
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .stats-grid,
+  .srow,
+  .rpt-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .shortcut-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .lap-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── ≤1024px: Sidebar becomes LEFT drawer ── */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%) !important;
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0) !important;
+    box-shadow: 6px 0 32px rgba(0,0,0,0.2) !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  .sidebar-toggle {
+    display: inline-flex !important;
+  }
+
+  .sidebar-overlay {
+    display: block !important;
+  }
+
+  .page-content {
+    padding: 18px !important;
+  }
+
+  .navbar {
+    padding: 0 16px !important;
+  }
+}
+
+/* ── ≤768px: Mobile ── */
+@media (max-width: 768px) {
+  .navbar-role {
+    display: none !important;
+  }
+
+  .navbar-user-info > div:last-child {
+    max-width: 120px;
+    overflow: hidden;
+  }
+
+  .navbar-greeting {
+    font-size: 12px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .navbar-logout {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .page-header h1 {
+    font-size: 18px !important;
+  }
+
+  .page-sub {
+    font-size: 12px !important;
+  }
+
+  .stats-grid,
+  .stats-grid-4,
+  .srow,
+  .rpt-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .page-content {
+    padding: 14px !important;
+  }
+
+  .shortcut-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Transaksi row responsive */
+  .transaksi-row {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* Tab bar wrap */
+  .tab-bar {
+    flex-wrap: wrap !important;
+  }
+
+  .tab-btn {
+    font-size: 12px !important;
+    padding: 6px 14px !important;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar .form-group {
+    width: 100%;
+  }
+
+  /* Katalog toolbar */
+  .katalog-toolbar {
+    flex-direction: column;
+  }
+
+  .search-wrapper {
+    min-width: 100% !important;
+  }
+
+  .buku-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Table font size */
+  .table th,
+  .table td {
+    font-size: 12px !important;
+    padding: 8px 10px !important;
+    white-space: nowrap;
+  }
+
+  .rpt-table,
+  .table-responsive {
+    overflow-x: auto !important;
+    width: 100% !important;
+  }
+
+  /* Lap grid */
+  .lap-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .lap-stats {
+    flex-wrap: wrap;
+  }
+}
+
+/* ── ≤480px: Single column ── */
+@media (max-width: 480px) {
+  .stats-grid,
+  .stats-grid-4,
+  .srow,
+  .rpt-stats {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .page-content { padding: 12px !important; }
+
+  .table th, .table td {
+    font-size: 11px !important;
+    padding: 8px 6px !important;
+  }
+
+  .buku-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stat-v2-num {
+    font-size: 20px !important;
+  }
+
+  .navbar-greeting {
+    font-size: 11px !important;
+    max-width: 100px;
+  }
+
+  .navbar-logout span,
+  .navbar-logout {
+    font-size: 11px !important;
+  }
+
+  .page-header h1 {
+    font-size: 16px !important;
+  }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  .sidebar, .sidebar-overlay, .no-print, .sidebar-toggle { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+}
+
+/* ============================================================
+   SMOOTH SCROLL — Cozy-Library
+   Berlaku untuk html, sidebar, modal, tabel, dan semua
+   elemen yang memiliki overflow scroll/auto.
+   ============================================================ */
+
+/* 1. Native smooth scroll untuk semua elemen scrollable */
+html,
+.sidebar,
+.sidebar-nav,
+.main-content,
+.page-content,
+.modal-body,
+.table-wrap,
+.table-responsive,
+.overflow-y-auto,
+[class*="modal"] > *,
+[class*="card"] {
+  scroll-behavior: smooth;
+}
+
+/* 2. Momentum scrolling (iOS / touch devices) */
+html,
+.sidebar,
+.sidebar-nav,
+.main-content,
+.page-content,
+.modal-body,
+.table-wrap,
+.table-responsive {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 3. Scrollbar kustom — lebih tipis, elegan, dan smooth */
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(86, 28, 36, 0.18);
+  border-radius: 99px;
+  transition: background 0.25s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(86, 28, 36, 0.38);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Sidebar scrollbar lebih tipis lagi */
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* 4. Smooth scroll untuk anchor link (#hash) — override jika ada
+   media query untuk user yang prefer-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .sidebar,
+  .sidebar-nav,
+  .main-content,
+  .page-content,
+  .modal-body,
+  .table-wrap,
+  .table-responsive {
+    scroll-behavior: auto;
+  }
+}
