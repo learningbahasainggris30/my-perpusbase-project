@@ -1,0 +1,12 @@
+# Security: Prevent PHP execution in uploads folder
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
+
+# Disable PHP engine
+php_flag engine off
+
+# Only allow image files
+<FilesMatch "\.(?i)(jpe?g|png|gif|webp)$">
+    Allow from all
+</FilesMatch>

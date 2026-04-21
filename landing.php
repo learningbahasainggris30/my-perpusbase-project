@@ -250,7 +250,7 @@ $url_katalog = 'katalog_siswa.php';
       <?php else: ?>
  
         <?php foreach ($books_popular as $book):
-          $img_src = !empty($book['gambar_buku']) ? htmlspecialchars($book['gambar_buku']) : '';
+          $img_src = !empty($book['gambar_buku']) ? htmlspecialchars(gambar_src($book['gambar_buku'])) : '';
  
           $stok_val     = (int)($book['stok'] ?? 0);
           $is_tersedia  = ($stok_val > 0);

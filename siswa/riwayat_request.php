@@ -67,7 +67,16 @@ $req_list = mysqli_query($koneksi,
               <a href="peminjaman.php" class="btn btn-primary">Lihat Katalog</a>
             </div>
           <?php else: ?>
-          <table class="table">
+          <table class="table" style="table-layout:fixed;">
+            <colgroup>
+              <col style="width:36px">
+              <col style="width:22%">
+              <col style="width:14%">
+              <col style="width:115px">
+              <col style="width:110px">
+              <col style="width:22%">
+              <col style="width:75px">
+            </colgroup>
             <thead>
               <tr><th>No</th><th>Judul Buku</th><th>Pengarang</th><th>Tgl Request</th><th>Status</th><th>Keterangan</th><th>Aksi</th></tr>
             </thead>
@@ -75,9 +84,9 @@ $req_list = mysqli_query($koneksi,
               <?php $no=1; while($r=mysqli_fetch_assoc($req_list)): ?>
               <tr>
                 <td><?= $no++ ?></td>
-                <td><strong><?= htmlspecialchars($r['judul_buku']) ?></strong></td>
-                <td><?= htmlspecialchars($r['pengarang']) ?></td>
-                <td><?= date('d/m/Y H:i', strtotime($r['tgl_request'])) ?></td>
+                <td title="<?= htmlspecialchars($r['judul_buku']) ?>"><strong class="text-truncate"><?= htmlspecialchars($r['judul_buku']) ?></strong></td>
+                <td title="<?= htmlspecialchars($r['pengarang']) ?>"><span class="text-truncate"><?= htmlspecialchars($r['pengarang']) ?></span></td>
+                <td style="white-space:nowrap;"><?= date('d/m/Y H:i', strtotime($r['tgl_request'])) ?></td>
                 <td>
                   <span class="status-badge status-<?= $r['status'] ?>">
                     <?php
@@ -88,11 +97,11 @@ $req_list = mysqli_query($koneksi,
                 </td>
                 <td>
                   <?php if ($r['status'] === 'ditolak' && $r['alasan_penolakan']): ?>
-                    <div class="alasan-box">💬 <?= htmlspecialchars($r['alasan_penolakan']) ?></div>
+                    <div class="alasan-box" title="<?= htmlspecialchars($r['alasan_penolakan']) ?>" style="overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">💬 <?= htmlspecialchars($r['alasan_penolakan']) ?></div>
                   <?php elseif ($r['status'] === 'disetujui'): ?>
-                    <div class="info-box">✅ Disetujui pada <?= date('d/m/Y', strtotime($r['tgl_diproses'])) ?>. Cek menu Kembalikan Buku.</div>
+                    <div class="info-box" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">✅ Disetujui <?= date('d/m/Y', strtotime($r['tgl_diproses'])) ?>. Cek Kembalikan Buku.</div>
                   <?php elseif ($r['status'] === 'menunggu'): ?>
-                    <span style="color:#aaa;font-size:13px">Menunggu admin memproses...</span>
+                    <span style="color:#aaa;font-size:13px">Menunggu admin...</span>
                   <?php endif; ?>
                 </td>
                 <td>

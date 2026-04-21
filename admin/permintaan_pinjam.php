@@ -142,20 +142,20 @@ $jml_ditolak   = mysqli_fetch_row(mysqli_query($koneksi,"SELECT COUNT(*) FROM pe
           <?php if (mysqli_num_rows($req_list) == 0): ?>
             <div class="empty-state"><p>Tidak ada permintaan <?= $tab ?>.</p></div>
           <?php else: ?>
-          <table class="table">
+          <table class="table" style="table-layout:fixed;">
             <thead>
               <tr>
-                <th>No</th>
-                <th>Anggota</th>
-                <th>Buku</th>
-                <th>Tgl Request</th>
+                <th style="width:40px;">No</th>
+                <th style="width:22%;">Anggota</th>
+                <th style="width:22%;">Buku</th>
+                <th style="width:115px;">Tgl Request</th>
                 <?php if ($tab === 'menunggu'): ?>
                   <th>Aksi</th>
                 <?php elseif ($tab === 'ditolak'): ?>
                   <th>Alasan Penolakan</th>
-                  <th>Tgl Diproses</th>
+                  <th style="width:115px;">Tgl Diproses</th>
                 <?php else: ?>
-                  <th>Tgl Disetujui</th>
+                  <th style="width:115px;">Tgl Disetujui</th>
                 <?php endif; ?>
               </tr>
             </thead>
@@ -165,17 +165,17 @@ $jml_ditolak   = mysqli_fetch_row(mysqli_query($koneksi,"SELECT COUNT(*) FROM pe
                 <td><?= $no++ ?></td>
                 <td>
                   <div class="req-info">
-                    <strong><?= htmlspecialchars($r['nama_anggota']) ?></strong><br>
+                    <strong title="<?= htmlspecialchars($r['nama_anggota']) ?>"><?= htmlspecialchars($r['nama_anggota']) ?></strong><br>
                     <small>NIS: <?= $r['nis'] ?> &middot; Kelas <?= $r['kelas'] ?></small>
                   </div>
                 </td>
                 <td>
                   <div class="req-info">
-                    <strong><?= htmlspecialchars($r['judul_buku']) ?></strong><br>
-                    <small><?= htmlspecialchars($r['pengarang']) ?></small>
+                    <strong title="<?= htmlspecialchars($r['judul_buku']) ?>" class="text-truncate"><?= htmlspecialchars($r['judul_buku']) ?></strong><br>
+                    <small class="text-truncate" style="display:block;"><?= htmlspecialchars($r['pengarang']) ?></small>
                   </div>
                 </td>
-                <td><?= date('d/m/Y H:i', strtotime($r['tgl_request'])) ?></td>
+                <td style="white-space:nowrap;"><?= date('d/m/Y H:i', strtotime($r['tgl_request'])) ?></td>
                 <?php if ($tab === 'menunggu'): ?>
                 <td>
                   <div style="display:flex;gap:6px;">
@@ -192,11 +192,11 @@ $jml_ditolak   = mysqli_fetch_row(mysqli_query($koneksi,"SELECT COUNT(*) FROM pe
                 </td>
                 <?php elseif ($tab === 'ditolak'): ?>
                 <td>
-                  <div class="alasan-box"><?= htmlspecialchars($r['alasan_penolakan']) ?></div>
+                  <div class="alasan-box" title="<?= htmlspecialchars($r['alasan_penolakan']) ?>" style="overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;"><?= htmlspecialchars($r['alasan_penolakan']) ?></div>
                 </td>
-                <td><?= $r['tgl_diproses'] ? date('d/m/Y H:i', strtotime($r['tgl_diproses'])) : '-' ?></td>
+                <td style="white-space:nowrap;"><?= $r['tgl_diproses'] ? date('d/m/Y H:i', strtotime($r['tgl_diproses'])) : '-' ?></td>
                 <?php else: ?>
-                <td><?= $r['tgl_diproses'] ? date('d/m/Y H:i', strtotime($r['tgl_diproses'])) : '-' ?></td>
+                <td style="white-space:nowrap;"><?= $r['tgl_diproses'] ? date('d/m/Y H:i', strtotime($r['tgl_diproses'])) : '-' ?></td>
                 <?php endif; ?>
               </tr>
               <?php endwhile; ?>

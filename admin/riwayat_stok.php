@@ -95,25 +95,35 @@ $total_keluar = mysqli_fetch_row(mysqli_query($koneksi, "SELECT COALESCE(SUM(jum
           <?php if (mysqli_num_rows($riwayat) == 0): ?>
             <div class="empty-state"><p>Belum ada riwayat stok.</p></div>
           <?php else: ?>
-          <table class="table">
+          <table class="table" style="table-layout:fixed;">
+            <colgroup>
+              <col style="width:40px">
+              <col style="width:120px">
+              <col style="width:22%">
+              <col style="width:90px">
+              <col style="width:55px">
+              <col style="width:22%">
+              <col style="width:80px">
+              <col style="width:90px">
+            </colgroup>
             <thead>
               <tr>
                 <th>No</th>
                 <th>Waktu</th>
                 <th>Buku</th>
                 <th>Jenis</th>
-                <th>Jumlah</th>
+                <th>Jml</th>
                 <th>Keterangan</th>
                 <th>Oleh</th>
-                <th>Stok Saat Ini</th>
+                <th>Stok</th>
               </tr>
             </thead>
             <tbody>
               <?php $no=1; while($r=mysqli_fetch_assoc($riwayat)): ?>
               <tr>
                 <td><?= $no++ ?></td>
-                <td style="font-size:13px;white-space:nowrap;"><?= date('d/m/Y H:i', strtotime($r['tgl_riwayat'])) ?></td>
-                <td><?= htmlspecialchars($r['judul_buku']) ?></td>
+                <td style="white-space:nowrap;"><?= date('d/m/Y H:i', strtotime($r['tgl_riwayat'])) ?></td>
+                <td title="<?= htmlspecialchars($r['judul_buku']) ?>"><span class="text-truncate"><?= htmlspecialchars($r['judul_buku']) ?></span></td>
                 <td>
                   <?php if ($r['jenis']==='masuk'): ?>
                     <span class="pill-masuk">📥 Masuk</span>
@@ -124,8 +134,8 @@ $total_keluar = mysqli_fetch_row(mysqli_query($koneksi, "SELECT COALESCE(SUM(jum
                 <td style="font-weight:700;color:<?= $r['jenis']==='masuk'?'#15803d':'#b91c1c' ?>">
                   <?= $r['jenis']==='masuk'?'+':'-' ?><?= $r['jumlah'] ?>
                 </td>
-                <td style="font-size:13px;"><?= htmlspecialchars($r['keterangan'] ?? '-') ?></td>
-                <td style="font-size:13px;"><?= $r['nama_pengguna'] ? htmlspecialchars($r['nama_pengguna']) : '<em style="color:#aaa">Sistem</em>' ?></td>
+                <td title="<?= htmlspecialchars($r['keterangan'] ?? '-') ?>"><span class="text-truncate" style="font-size:13px;"><?= htmlspecialchars($r['keterangan'] ?? '-') ?></span></td>
+                <td style="font-size:13px;white-space:nowrap;"><?= $r['nama_pengguna'] ? htmlspecialchars($r['nama_pengguna']) : '<em style="color:#aaa">Sistem</em>' ?></td>
                 <td>
                   <?php $sk = (int)$r['stok_saat_ini']; ?>
                   <?php if ($sk==0): ?>

@@ -142,7 +142,7 @@ while ($r = mysqli_fetch_row($req_res)) $req_list[] = $r[0];
               <div class="stok-overlay-badge">📕 Stok Habis</div>
             <?php endif; ?>
             <?php if ($b['gambar_buku']): ?>
-              <img src="<?= htmlspecialchars($b['gambar_buku']) ?>" alt="<?= htmlspecialchars($b['judul_buku']) ?>"
+              <img src="<?= htmlspecialchars(gambar_src($b['gambar_buku'])) ?>" alt="<?= htmlspecialchars($b['judul_buku']) ?>"
                    style="<?= $stok_buku == 0 ? 'filter:grayscale(60%);opacity:.7;' : '' ?>">
             <?php else: ?>
               <div class="buku-no-img">
@@ -151,7 +151,7 @@ while ($r = mysqli_fetch_row($req_res)) $req_list[] = $r[0];
             <?php endif; ?>
           </div>
           <div class="buku-info">
-            <h4 class="buku-judul"><?= htmlspecialchars($b['judul_buku']) ?></h4>
+            <h4 class="buku-judul" title="<?= htmlspecialchars($b['judul_buku']) ?>"><?= htmlspecialchars($b['judul_buku']) ?></h4>
             <p class="buku-meta"><?= htmlspecialchars($b['pengarang']) ?></p>
             <div class="buku-badges">
               <span class="badge badge-gray"><?= htmlspecialchars($b['nama_kategori'] ?? '-') ?></span>

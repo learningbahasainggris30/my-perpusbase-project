@@ -152,20 +152,31 @@ $buku_list    = mysqli_query($koneksi,"SELECT id_buku,judul_buku FROM buku ORDER
       <div class="card mt-24">
         <div class="card-header"><h3>Semua Transaksi</h3></div>
         <div class="card-body">
-          <table class="table">
+          <table class="table" style="table-layout:fixed;">
+            <colgroup>
+              <col style="width:40px">
+              <col style="width:18%">
+              <col style="width:22%">
+              <col style="width:120px">
+              <col style="width:120px">
+              <col style="width:110px">
+              <col style="width:130px">
+            </colgroup>
             <thead><tr><th>No</th><th>Anggota</th><th>Buku</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>
               <?php $no=1; while($t=mysqli_fetch_assoc($transaksi_list)): ?>
               <tr>
                 <td><?= $no++ ?></td>
-                <td><?= $t['nama_anggota'] ?></td>
-                <td><?= $t['judul_buku'] ?></td>
-                <td><?= $t['tgl_pinjam'] ? date('d/m/Y H:i', strtotime($t['tgl_pinjam'])) : '-' ?></td>
-                <td><?= $t['tgl_kembali'] ? date('d/m/Y H:i', strtotime($t['tgl_kembali'])) : '-' ?></td>
+                <td title="<?= htmlspecialchars($t['nama_anggota']) ?>"><span class="text-truncate"><?= htmlspecialchars($t['nama_anggota']) ?></span></td>
+                <td title="<?= htmlspecialchars($t['judul_buku']) ?>"><span class="text-truncate"><?= htmlspecialchars($t['judul_buku']) ?></span></td>
+                <td style="white-space:nowrap;"><?= $t['tgl_pinjam'] ? date('d/m/Y H:i', strtotime($t['tgl_pinjam'])) : '-' ?></td>
+                <td style="white-space:nowrap;"><?= $t['tgl_kembali'] ? date('d/m/Y H:i', strtotime($t['tgl_kembali'])) : '-' ?></td>
                 <td><span class="badge badge-<?= $t['status_transaksi']==='Peminjaman'?'orange':'green' ?>"><?= $t['status_transaksi'] ?></span></td>
-                <td class="action-btns">
-                  <a href="?edit=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-warning">Edit</a>
-                  <a href="?hapus=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus transaksi?')">Hapus</a>
+                <td>
+                  <div style="display:flex;gap:6px;flex-wrap:nowrap;">
+                    <a href="?edit=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="?hapus=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus transaksi?')">Hapus</a>
+                  </div>
                 </td>
               </tr>
               <?php endwhile; ?>

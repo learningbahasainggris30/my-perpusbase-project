@@ -80,7 +80,16 @@ $pinjaman = mysqli_query($koneksi,
               <a href="peminjaman.php" class="btn btn-primary">Pinjam Buku</a>
             </div>
           <?php else: ?>
-          <table class="table">
+          <table class="table" style="table-layout:fixed;">
+            <colgroup>
+              <col style="width:40px">
+              <col style="width:25%">
+              <col style="width:18%">
+              <col style="width:100px">
+              <col style="width:110px">
+              <col style="width:120px">
+              <col style="width:100px">
+            </colgroup>
             <thead>
               <tr><th>No</th><th>Judul Buku</th><th>Pengarang</th><th>Tgl Pinjam</th><th>Batas Kembali</th><th>Status</th><th>Aksi</th></tr>
             </thead>
@@ -92,10 +101,10 @@ $pinjaman = mysqli_query($koneksi,
               ?>
               <tr>
                 <td><?= $no++ ?></td>
-                <td><?= htmlspecialchars($p['judul_buku']) ?></td>
-                <td><?= htmlspecialchars($p['pengarang']) ?></td>
-                <td><?= date('d/m/Y', strtotime($p['tgl_pinjam'])) ?></td>
-                <td><?= date('d/m/Y', strtotime($batas)) ?></td>
+                <td title="<?= htmlspecialchars($p['judul_buku']) ?>"><span class="text-truncate"><?= htmlspecialchars($p['judul_buku']) ?></span></td>
+                <td title="<?= htmlspecialchars($p['pengarang']) ?>"><span class="text-truncate"><?= htmlspecialchars($p['pengarang']) ?></span></td>
+                <td style="white-space:nowrap;"><?= date('d/m/Y', strtotime($p['tgl_pinjam'])) ?></td>
+                <td style="white-space:nowrap;"><?= date('d/m/Y', strtotime($batas)) ?></td>
                 <td>
                   <?php if ($terlambat > 0): ?>
                     <span class="badge badge-red">Terlambat <?= $terlambat ?> hari</span>

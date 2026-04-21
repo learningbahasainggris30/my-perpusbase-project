@@ -155,7 +155,7 @@ $ulasan_list = mysqli_query($koneksi,
         <div class="detail-card">
           <div class="detail-cover">
             <?php if ($buku['gambar_buku']): ?>
-              <img src="<?= htmlspecialchars($buku['gambar_buku']) ?>" alt="<?= htmlspecialchars($buku['judul_buku']) ?>">
+              <img src="<?= htmlspecialchars(gambar_src($buku['gambar_buku'])) ?>" alt="<?= htmlspecialchars($buku['judul_buku']) ?>">
             <?php else: ?>
               <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <?php endif; ?>

@@ -241,11 +241,43 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; colo
 
 /* ===== TABLE ===== */
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table th { background: #f8fafc; padding: 11px 14px; text-align: left; font-weight: 600; font-size: 12px; color: var(--gray); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: .4px; }
+.table.table-fixed { table-layout: fixed; }
+.table th { background: #f8fafc; padding: 11px 14px; text-align: left; font-weight: 600; font-size: 12px; color: var(--gray); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
 .table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .table tr:last-child td { border-bottom: none; }
 .table tr:hover td { background: #f8fafc; }
-/* .action-btns { display: flex; gap: 8px; align-items: center; justify-content: center; } */
+
+/* Table column width hints (Data Buku) */
+.table .col-no       { width: 42px; }
+.table .col-gambar   { width: 60px; }
+.table .col-judul    { width: 25%; }
+.table .col-kategori { width: 14%; }
+.table .col-pengarang{ width: 16%; }
+.table .col-tahun    { width: 60px; }
+.table .col-stok     { width: 120px; }
+.table .col-aksi     { width: 160px; }
+
+/* Truncate text in table cells */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  max-width: 100%;
+}
+
+/* For td with table-fixed: use max-width:0 trick */
+.td-truncate {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.td-truncate:hover { cursor: help; }
+
+/* Legacy alias */
+.td-judul { max-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-judul:hover { cursor: help; }
 
 /* ===== FORMS ===== */
 .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
@@ -290,7 +322,9 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; colo
 /* ===== ALERTS ===== */
 .alert { padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; margin-bottom: 18px; }
 .alert-success { background: var(--green-light); color: var(--green); border: 1px solid #bbf7d0; }
-.alert-error { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+.alert-error   { background: var(--red-light);   color: var(--red);   border: 1px solid #fecaca; }
+.alert-warning { background: #fefce8; color: #a16207; border: 1px solid #fde68a; }
+.alert-info    { background: var(--blue-light); color: #1d4ed8; border: 1px solid #bfdbfe; }
 
 /* ===== BUKU GRID ===== */
 /* .buku-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
@@ -369,11 +403,13 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; colo
   transition: transform .2s, box-shadow .2s;
   display: flex;
   flex-direction: column;
+  /* Consistent card height */
+  height: 100%;
 }
-/* .buku-card:hover {
+.buku-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 16px rgba(0,0,0,.12);
-} */
+}
 
 /* Image area */
 .buku-img {
@@ -424,12 +460,24 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; colo
   font-size: 15px;
   font-weight: 600;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.4;
+  /* Clamp at 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  min-height: calc(2 * 1.4em); /* reserve 2-line height for consistency */
 }
 .buku-meta {
   font-size: 13px;
   color: #777;
   margin: 0;
+  /* Single line ellipsis for author name */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .buku-badges {
   display: flex;
